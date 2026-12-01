@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # One image for the two services that load models: user_api and worker.
 # docker-compose.yml sets the command (and healthcheck) for each of them.
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 # Empty = default PyPI PyTorch (CUDA build, for GPU servers).
 # Local CPU build: https://download.pytorch.org/whl/cpu
