@@ -41,7 +41,7 @@ jobs:
             echo "::error::image_tag must be a full 40-character commit SHA"; exit 1; }
 
       # Same commit as the images, so compose files and Makefile match what is deployed
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.image_tag }}
 

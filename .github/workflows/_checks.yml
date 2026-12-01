@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -47,7 +47,7 @@ jobs:
       matrix:
         file: [Dockerfile.admin, Dockerfile.ml]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: docker/${{ matrix.file }}
@@ -55,7 +55,7 @@ jobs:
   secret-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       # Pin to a current release. Reads .gitleaks.toml from the repo root.
@@ -74,7 +74,7 @@ jobs:
       matrix:
         image: [admin, ml]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The torch images are large; free the runner's disk first
       - name: Free disk space
