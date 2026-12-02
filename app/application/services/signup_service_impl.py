@@ -4,8 +4,9 @@ from uuid import uuid4
 from app.domain.dtos.signup_dto import SignupCommand, SignupResult
 from app.domain.entities.user_account import UserAccount
 from app.domain.gateways import PasswordHasher
-from app.domain.repositories import UserRepository 
+from app.domain.repositories import UserRepository
 from app.domain.services.signup_service import SignupService
+
 
 class SignupServiceImpl(SignupService):
     def __init__(self, users: UserRepository, password_hasher: PasswordHasher)-> None:
