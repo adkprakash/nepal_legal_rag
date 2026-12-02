@@ -17,10 +17,16 @@ class FakeUserRepository(UserRepository):
             raise EmailAlreadyRegisteredError
         self.users[user.email] = user
 
+    def find_by_email(self, email: str) -> UserAccount | None:
+        return self.users.get(email)
+
 
 class FakePasswordHasher(PasswordHasher):
     def hash(self, password: str) -> str:
         return f"hashed_{password}"
+
+    def verify(self, password: str, password_hash: str) -> bool:
+        return password_hash == f"hashed_{password}"
 
 
 def test_signup_normalises_email_and_hashes_password() -> None:

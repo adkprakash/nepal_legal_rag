@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 
 from app.domain.dtos.signup_dto import SignupCommand, SignupResult
 
+
 class SignupService(ABC):
     @abstractmethod
     def signup(self, command: SignupCommand) -> SignupResult:

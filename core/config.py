@@ -57,6 +57,17 @@ class Settings(BaseSettings):
     chunk_max_tokens: int | None = None
     llama_cloud_api_key: str | None = None
 
+    # Signs user access tokens. Must be long and random.
+    jwt_secret_key: str | None = None
+    jwt_algorithm: str = "HS256"
+    jwt_access_token_expire_minutes: int = 60
+
+
+    # The admin API signs its own tokens with a different secret, so a leaked
+    # user-API secret can never be used to create admin tokens
+    admin_jwt_secret_key: str | None = None
+    admin_jwt_access_token_expire_minutes: int = 30 
+
     model_config = SettingsConfigDict(
         case_sensitive=False,
         extra="ignore",
@@ -67,6 +78,19 @@ class Settings(BaseSettings):
         if not self.cors_origins:
             return []
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    def require_jwt_secret_key(self) -> str:
+        return _require_secret("JWT_SECRET_KEY", self.jwt_secret_key)
+
+    def require_admin_jwt_secret_key(self) -> str:
+        return _require_secret("ADMIN_JWT_SECRET_KEY", self.admin_jwt_secret_key)
+
+
+def _require_secret(name: str, value: str | None) -> str:
+    # Only the service that signs tokens calls this, so other services can leave it unset
+    if not value or len(value) < 32:
+        raise RuntimeError(f"{name} must be set to at least 32 characters")
+    return value
 
 
 settings = Settings()

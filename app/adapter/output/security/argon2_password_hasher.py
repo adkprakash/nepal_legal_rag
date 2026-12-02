@@ -9,3 +9,6 @@ class Argon2PasswordHasher(PasswordHasher):
 
     def hash(self, password: str) -> str:
         return self.password_hasher.hash(password)
+
+    def verify(self, password: str, password_hash: str) -> bool:
+        return self.password_hasher.verify(password, password_hash)
